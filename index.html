@@ -17,7 +17,7 @@
 // ホーム画面のアイコンから開いたとき（全画面のアプリとして開く）だけ、すぐ案件登録アプリへ
 var APP='https://script.google.com/a/macros/g-den.tech/s/AKfycbzXbAxcZGEckJXETHwah7P901Nmg-0gsPP1RGddreKxh7bbXf6CdwBSrAtR4Dl4g289fA/exec';
 var SA=(window.navigator.standalone===true)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
-if(SA){location.replace(APP)}
+if(SA){location.replace(APP+'?r='+Date.now())}
 </script>
 <style>
 *{box-sizing:border-box}
@@ -78,7 +78,7 @@ b{color:#fff}
 <p class="note">開くと会社のGoogleアカウントでのログインを聞かれることがあります。会社のアドレスでログインしてください。</p>
 </main>
 <script>
-document.getElementById('open').href=APP;
+document.getElementById('open').onclick=function(){location.href=APP+'?r='+Date.now();return false};
 </script>
 </body>
 </html>
